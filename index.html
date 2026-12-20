@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueryPlay · SQL Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside>
+      <strong
+        ><svg viewBox="0 0 40 40">
+          <defs>
+            <linearGradient id="ink" x2="1" y2="1">
+              <stop stop-color="#9673ff" />
+              <stop offset="1" stop-color="#4923e3" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="13" fill="url(#ink)" />
+          <path
+            d="M11 12L21 20L11 28M21 28H30"
+            fill="none"
+            stroke="white"
+            stroke-width="3.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >QueryPlay</strong
+      >
+      <nav id="nav"></nav>
+      <div class="flex"></div>
+      <button id="progress" onclick="stats()"></button
+      ><button onclick="theme()" class="side">
+        <i data-lucide="sun-moon"></i>Switch theme
+      </button>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="overline">WORKSPACE</div>
+          <h1 id="heading">Query studio</h1>
+        </div>
+        <svg
+          id="wave"
+          viewBox="0 0 660 164"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div class="flex"></div>
+        <button class="search" onclick="catalog()">
+          <i data-lucide="search"></i>Search lessons <kbd>Ctrl K</kbd>
+        </button>
+      </header>
+      <div class="workspace">
+        <div class="stack">
+          <section id="editor">
+            <div class="bar">
+              <i data-lucide="square-terminal"></i> SQL editor<span
+                class="flex"
+              ></span
+              ><button title="Query history" onclick="historyBox()">
+                <i data-lucide="history"></i></button
+              ><button
+                title="Expand editor"
+                onclick="$('editor').classList.toggle('big')"
+              >
+                <i data-lucide="maximize-2"></i>
+              </button>
+            </div>
+            <div class="code">
+              <pre id="lines"></pre>
+              <pre id="color"></pre>
+              <textarea
+                aria-label="SQL query"
+                id="sql"
+                wrap="off"
+                spellcheck="false"
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button id="chapter"></button
+              ><button class="primary" onclick="run()">
+                <i data-lucide="play"></i>Run query<kbd>Ctrl ↵</kbd>
+              </button>
+            </div>
+          </section>
+          <section id="db">
+            <div class="bar">
+              <i data-lucide="database"></i>Tables <small id="count"></small
+              ><span class="flex"></span
+              ><button class="tinted" onclick="edit()">
+                <i data-lucide="plus"></i>Add table
+              </button>
+            </div>
+            <div id="schema"></div>
+            <button class="manage" onclick="manage()">
+              <i data-lucide="settings-2"></i>Manage tables & trash
+            </button>
+          </section>
+        </div>
+        <section id="visual">
+          <div class="bar">
+            <i data-lucide="workflow"></i>Query flow <span class="flex"></span
+            ><button title="Final result" onclick="results()">
+              <i data-lucide="table-properties"></i
+              ><span id="total"></span></button
+            ><button title="Export CSV" onclick="downloadResult()">
+              <i data-lucide="download"></i></button
+            ><button title="Expand canvas" onclick="focusMode()">
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+          <div id="track"></div>
+          <div id="canvas">
+            <div class="line">
+              <div id="caption"></div>
+              <span class="flex"></span>
+              <div class="switch" id="views"></div>
+            </div>
+            <div id="scene"></div>
+          </div>
+          <div id="info" aria-live="polite"></div>
+          <div class="tools">
+            <button onclick="render()" title="Replay step">
+              <i data-lucide="rotate-ccw"></i></button
+            ><button id="prev" onclick="move(-1)" title="Previous step">
+              <i data-lucide="step-back"></i></button
+            ><button id="play" onclick="auto()"></button
+            ><button id="next" onclick="move(1)" title="Next step">
+              <i data-lucide="step-forward"></i></button
+            ><button id="speed" onclick="speedUp()">1×</button
+            ><span class="flex"></span><span id="status"></span>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden></div>
+    <script src="lucide.min.js"></script>
+    <script src="papaparse.min.js"></script>
+    <script src="course.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
